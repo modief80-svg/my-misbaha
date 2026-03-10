@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسبحة إلكترونية</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Tahoma;
+background:#111;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+transition:0.3s;
+}
+
+.light{
+background:#e6e6e6;
+}
+
+.device{
+position:relative;
+text-align:center;
+}
+
+.device img{
+width:420px;
+}
+
+.screen{
+position:absolute;
+top:90px;
+left:50%;
+transform:translateX(-50%);
+width:150px;
+height:70px;
+background:#b6d7a8;
+border-radius:10px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+font-weight:bold;
+}
+
+.counter{
+font-size:28px;
+}
+
+.zikr{
+font-size:14px;
+}
+
+.count-btn{
+position:absolute;
+bottom:90px;
+left:50%;
+transform:translateX(-50%);
+width:140px;
+height:140px;
+border-radius:50%;
+cursor:pointer;
+}
+
+.controls{
+margin-top:20px;
+text-align:center;
+}
+
+button,select{
+padding:10px;
+margin:5px;
+border:none;
+border-radius:6px;
+font-size:14px;
+cursor:pointer;
+}
+
+.start{
+background:#2ecc71;
+color:white;
+}
+
+.reset{
+background:#e74c3c;
+color:white;
+}
+
+.lightbtn{
+background:#f1c40f;
+}
+
+</style>
+</head>
+
+<body>
+
+<div>
+
+<div class="device">
+
+<img src="tasbeeh.png">
+
+<div class="screen">
+
+<div id="counter" class="counter">0</div>
+
+<div id="zikr" class="zikr">سبحان الله</div>
+
+</div>
+
+<div class="count-btn" onclick="countTasbeeh()"></div>
+
+</div>
+
+<div class="controls">
+
+<select id="zikrSelect">
+<option>سبحان الله</option>
+<option>الحمد لله</option>
+<option>الله أكبر</option>
+<option>لا إله إلا الله</option>
+<option>استغفر الله</option>
+</select>
+
+<button class="start" onclick="toggleStart()">ابدأ / إيقاف</button>
+
+<button class="reset" onclick="resetTasbeeh()">Reset</button>
+
+<button class="lightbtn" onclick="toggleLight()">إضاءة</button>
+
+</div>
+
+</div>
+
+<script>
+
+let count = localStorage.getItem("count") || 0
+let running = true
+
+document.getElementById("counter").innerText = count
+
+document.getElementById("zikrSelect").onchange=function(){
+
+document.getElementById("zikr").innerText=this.value
+
+}
+
+function countTasbeeh(){
+
+if(!running) return
+
+count++
+
+if(count>9999) count=0
+
+document.getElementById("counter").innerText=count
+
+localStorage.setItem("count",count)
+
+if(navigator.vibrate) navigator.vibrate(30)
+
+}
+
+function resetTasbeeh(){
+
+count=0
+
+document.getElementById("counter").innerText=0
+
+localStorage.setItem("count",0)
+
+}
+
+function toggleStart(){
+
+running=!running
+
+}
+
+function toggleLight(){
+
+document.body.classList.toggle("light")
+
+}
+
+</script>
+
+</body>
+</html>
